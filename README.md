@@ -1,71 +1,166 @@
-# Brain Tumor Detection using YOLO11n
+# 🧠 Brain Tumor Detection Using YOLO11
 
-Brain tumor detection on brain MRI images using **YOLO11n** and **Transfer Learning**. The project explores three MRI views: **Sagittal, Axial, and Coronal**, with a two-class detection task.
+<p align="center">
+  <b>Deep Learning | Computer Vision | Medical Image Analysis</b>
+</p>
 
-## Project Overview
+<p align="center">
+  An experimental deep learning project focused on detecting brain tumor regions in MRI images using YOLO11n.
+</p>
 
-The goal is to train and evaluate object-detection models that identify annotated regions in MRI images and classify them as:
+---
 
-- `negative`
-- `positive`
+## 📌 Overview
 
-Four YOLO11n models were trained and evaluated:
-- Sagittal
-- Axial (Original)
-- Coronal
-- Axial (Balanced)
+This project explores the application of deep learning and computer vision techniques for brain tumor detection using Magnetic Resonance Imaging (MRI).
 
-## Dataset
+The main objective is to train, evaluate, and compare multiple YOLO11n models using different MRI image orientations and dataset configurations.
 
-Dataset: [Brain Tumor Object Detection Datasets – Kaggle](https://www.kaggle.com/datasets/davidbroberts/brain-tumor-object-detection-datasets)
+Four separate models were developed to investigate how image orientation and dataset balancing affect object detection performance.
 
-The project uses three MRI views:
-- **Sagittal**
-- **Axial**
-- **Coronal**
+**The project includes:**
+- MRI image dataset preparation and analysis.
+- Training four YOLO11n models.
+- Transfer learning using pretrained YOLO11n weights.
+- Model evaluation using Precision, Recall, mAP50, and mAP50-95.
+- Prediction visualization and performance analysis.
+- Comparison of different MRI orientations.
 
-The balanced Axial dataset is evaluated separately from the original Axial dataset.
+## 🎯 Project Objectives
 
-## Model and Training
+1. Develop an object detection pipeline for brain MRI images.
+2. Apply transfer learning with YOLO11n.
+3. Compare Sagittal, Axial, and Coronal MRI images.
+4. Investigate the effect of balanced datasets.
+5. Evaluate model performance using standard detection metrics.
+6. Visualize model predictions and training results.
 
-- **Architecture:** YOLO11n
-- **Approach:** Transfer Learning
-- **Framework:** Ultralytics
-- **Epochs:** 50
-- **Image size:** 640 × 640
-- **Batch size:** 8
-- **Training device:** Apple Silicon MPS
-- **Classes:** `negative`, `positive`
+## 🗂️ Dataset
 
-## Test Results
+The project uses brain MRI image datasets organized into two classes:
+
+| Class | Description |
+|---|---|
+| Negative | Images without the target tumor annotation |
+| Positive | Images containing annotated tumor regions |
+
+Four dataset configurations were used:
+
+| Dataset | Description |
+|---|---|
+| Sagittal | Sagittal MRI images |
+| Axial Original | Original Axial MRI dataset |
+| Coronal | Coronal MRI images |
+| Axial Balanced | Balanced Axial MRI dataset |
+
+The datasets were prepared in YOLO object detection format, using image files and corresponding annotation labels.
+
+## 🏗️ Model Architecture
+
+The project uses **YOLO11n (You Only Look Once)**, a lightweight object detection architecture from Ultralytics.
+
+Transfer learning was applied using pretrained weights, followed by fine-tuning on the prepared MRI datasets.
+
+### Training Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Model | YOLO11n |
+| Training Epochs | 50 |
+| Image Size | 640 × 640 |
+| Batch Size | 8 |
+| Classes | 2 |
+| Device | Apple MPS |
+| Framework | PyTorch |
+| Implementation | Ultralytics |
+
+## 📊 Model Performance
+
+The four trained models were evaluated using Precision, Recall, mAP50, and mAP50-95.
 
 | Model | Precision | Recall | mAP50 | mAP50-95 |
 |---|---:|---:|---:|---:|
 | Sagittal | 45.2% | 78.1% | 54.0% | 39.0% |
-| Axial (Original) | 84.7% | 75.2% | 86.2%* | 61.0%* |
+| Axial Original | 84.7% | 75.2% | 86.2%* | 61.0%* |
 | Coronal | 54.1% | 72.4% | 63.3% | 46.1% |
-| **Axial (Balanced)** | **85.4%** | **92.0%** | **96.7%** | **73.3%** |
+| **Axial Balanced** | **85.4%** | **92.0%** | **96.7%** | **73.3%** |
 
-**Note:** The Original Axial test set contained no positive-class instances. Its overall metrics therefore do not demonstrate positive-class tumor detection and should not be directly compared with the other models for that purpose. The models were evaluated on different test splits, so this is an experimental comparison rather than a fully controlled benchmark.
+**Best overall experimental result:** Axial Balanced YOLO11n.
 
-## Prediction Examples
+The balanced Axial model achieved the highest reported Precision, Recall, mAP50, and mAP50-95 among the evaluated configurations.
 
-The following images show model predictions with bounding boxes on test MRI images.
+*Important: The Original Axial test split contained no positive-class instances. Its aggregate metrics therefore cannot demonstrate positive-class detection performance. Dataset splits also differ, so these results should be interpreted as an experimental comparison rather than a fully controlled benchmark.*
 
-![Prediction example 1](docs/examples/prediction_1.jpg)
-![Prediction example 2](docs/examples/prediction_2.jpg)
-![Prediction example 3](docs/examples/prediction_3.jpg)
-![Prediction example 4](docs/examples/prediction_4.jpg)
+## 📈 Training Results
 
-More prediction examples are available in [`docs/examples/`](docs/examples/).
+The following visualization shows the training and validation metrics and losses of the selected balanced Axial model.
 
-## Installation
+![Training Results](docs/examples/training_results.png)
+
+## 🔍 Model Evaluation
+
+### Confusion Matrix
+
+The confusion matrix provides an overview of correct and incorrect class predictions.
+
+![Confusion Matrix](docs/examples/confusion_matrix.png)
+
+### Precision-Recall Curve
+
+![Precision Recall Curve](docs/examples/precision_recall_curve.png)
+
+### F1 Score Curve
+
+![F1 Curve](docs/examples/f1_curve.png)
+
+## 🖼️ Prediction Examples
+
+Below are 12 example predictions generated by the trained model on test MRI images.
+
+| Prediction 1 | Prediction 2 |
+|---|---|
+| ![Prediction 1](docs/examples/prediction_1.jpg) | ![Prediction 2](docs/examples/prediction_2.jpg) |
+| Prediction 3 | Prediction 4 |
+| ![Prediction 3](docs/examples/prediction_3.jpg) | ![Prediction 4](docs/examples/prediction_4.jpg) |
+| Prediction 5 | Prediction 6 |
+| ![Prediction 5](docs/examples/prediction_5.jpg) | ![Prediction 6](docs/examples/prediction_6.jpg) |
+| Prediction 7 | Prediction 8 |
+| ![Prediction 7](docs/examples/prediction_7.jpg) | ![Prediction 8](docs/examples/prediction_8.jpg) |
+| Prediction 9 | Prediction 10 |
+| ![Prediction 9](docs/examples/prediction_9.jpg) | ![Prediction 10](docs/examples/prediction_10.jpg) |
+| Prediction 11 | Prediction 12 |
+| ![Prediction 11](docs/examples/prediction_11.jpg) | ![Prediction 12](docs/examples/prediction_12.jpg) |
+
+## ⚙️ Technologies & Libraries
+
+- **Python 3.11**
+- **PyTorch**
+- **Ultralytics YOLO11**
+- **NumPy**
+- **Pandas**
+- **OpenCV**
+- **Matplotlib**
+- **Jupyter Notebook**
+- **Git & GitHub**
+
+## 🚀 Installation
+
+Clone the repository:
 
 ```bash
-pip install ultralytics opencv-python matplotlib
+git clone https://github.com/DavitPoghosyan2007/Brain-Tumor-Detection-YOLO11.git
+cd Brain-Tumor-Detection-YOLO11
 ```
 
-## Run Inference
+Install the required libraries:
+
+```bash
+pip install ultralytics torch torchvision numpy pandas opencv-python matplotlib
+```
+
+## 💻 Running Inference
+
+Load a trained YOLO11 model and run predictions on an MRI image:
 
 ```python
 from ultralytics import YOLO
@@ -73,7 +168,7 @@ from ultralytics import YOLO
 model = YOLO("best.pt")
 
 results = model.predict(
-    source="path/to/mri_image.jpg",
+    source="image.jpg",
     imgsz=640,
     conf=0.25,
     device="mps"
@@ -83,28 +178,23 @@ for result in results:
     result.show()
 ```
 
-Replace `best.pt` with the path to the trained model weights. Use `device="cpu"` if MPS is unavailable.
+Replace `best.pt` with the path to your trained model.
 
-## Project Structure
+For systems without Apple MPS support, use `device="cpu"`.
+
+## 📁 Project Structure
 
 ```text
 Brain-Tumor-Detection-YOLO11/
+│
 ├── docs/
 │   └── examples/
+│       ├── training_results.png
+│       ├── confusion_matrix.png
+│       ├── precision_recall_curve.png
+│       ├── f1_curve.png
 │       ├── prediction_1.jpg
 │       ├── prediction_2.jpg
-│       └── ...
-├── README.md
-└── ...
-```
-
-## Limitations
-
-This project is an educational machine-learning experiment. Its results are not a substitute for professional medical interpretation, and the models are not approved or validated for clinical diagnosis. Performance may vary across datasets, MRI scanners, and imaging conditions.
-
-## Author
-
-**Davit Poghosyan**
-
-- GitHub: [@DavitPoghosyan2007](https://github.com/DavitPoghosyan2007)# Brain-Tumor-Detection-YOLO11
-Brain tumor detection using YOLO11n and transfer learning on MRI images (Sagittal, Axial, Coronal)
+│       ├── ...
+│       └── prediction_12.jpg
+│
